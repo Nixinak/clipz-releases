@@ -13,6 +13,8 @@
 
 Clipz quietly records in the background, so when something worth keeping happens, it's already saved.
 
+<p align="center"><img src="docs/app-library.gif" width="32%" alt="Your clips"> <img src="docs/app-editing.gif" width="32%" alt="The editor"> <img src="docs/app-sharing.gif" width="32%" alt="Sending to Discord"></p>
+
 - **Always ready.** Records in the background without getting in the way of your game.
 - **Yours to edit.** Cut, rename and tune the sound. The original is always kept.
 - **Easy to share.** Get a clip to your friends in a couple of clicks.
