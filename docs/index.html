@@ -7,7 +7,7 @@
 <meta name="description" content="Clipz records in the background, so the moments worth keeping are never lost. Free for Windows.">
 <meta property="og:title" content="Clipz">
 <meta property="og:description" content="Game clipping for Windows. Every play, kept.">
-<meta property="og:image" content="https://nixinak.github.io/clipz-releases/clipz.png">
+<meta property="og:image" content="https://nixinak.github.io/clipz-releases/montage.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="clipz.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,19 +87,20 @@ img, video { display: block; }
 .game.is-on b { border-color: #fff; }
 
 /* blocks: a clip card and a heading */
-.block { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 110px); align-items: center; padding: clamp(80px, 13vh, 150px) 0 0; }
+.block { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 110px); align-items: center; padding: clamp(80px, 13vh, 150px) 0 0; }
+.block--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .block--flip .card { order: 2; }
-.card { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.card { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 22px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
 .card video { width: 100%; height: 100%; object-fit: cover; }
 .card__still { position: absolute; inset: 0; background: radial-gradient(60% 50% at 40% 55%, #2c2c31, transparent 70%), radial-gradient(40% 40% at 75% 25%, #1f1f24, transparent 70%), #0b0b0d; }
-.card__tag { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 12px; clip-path: var(--cut); font: 600 14px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: #000; background: #fff; }
+.card__tag { display: none; position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 12px; clip-path: var(--cut); font: 600 14px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: #000; background: #fff; }
 .card__tag i { width: 8px; height: 8px; border-radius: 50%; background: #ff3b4f; }
 .vf { position: absolute; width: 16%; aspect-ratio: 1; border: 0 solid rgb(255 255 255 / 0.9); }
 .vf--tl { left: 9%; top: 9%; border-width: 4px 0 0 4px; border-top-left-radius: 18px; }
 .vf--tr { right: 9%; top: 9%; border-width: 4px 4px 0 0; border-top-right-radius: 18px; }
 .vf--bl { left: 9%; bottom: 9%; border-width: 0 0 4px 4px; border-bottom-left-radius: 18px; }
 .vf--br { right: 9%; bottom: 9%; border-width: 0 4px 4px 0; border-bottom-right-radius: 18px; }
-.block h2 { margin-top: 18px; font-size: clamp(42px, 5.6vw, 84px); }
+.block h2 { margin-top: 18px; font-size: clamp(40px, 4.6vw, 72px); }
 .block p.text { max-width: 34em; margin: 26px 0 0; color: var(--ink-2); }
 
 /* hexagon tiles */
@@ -126,6 +127,9 @@ img, video { display: block; }
 .steps b { display: grid; place-items: center; width: 44px; height: 44px; flex: none; color: #fff; background: #000; clip-path: var(--cut); font-weight: 700; }
 .get .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
 .get .meta { color: rgb(0 0 0 / 0.55); }
+/* On the white panel: hover must stay dark (it was white on white). */
+.get .btn:hover { background: #2a2a30; }
+.get .link:hover { color: rgb(0 0 0 / 0.6); }
 
 /* other projects */
 .projects { padding-top: clamp(90px, 14vh, 150px); }
@@ -146,7 +150,7 @@ footer a:hover { color: #fff; }
 
 @media (max-width: 900px) {
   .nav nav a:not(.nav__get) { display: none; }
-  .block, .get__grid { grid-template-columns: 1fr; }
+  .block, .block--flip, .get__grid { grid-template-columns: 1fr; }
   .block--flip .card { order: 0; }
   .card { aspect-ratio: 16 / 11; }
   .games { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -173,7 +177,7 @@ footer a:hover { color: #fff; }
 
 <main>
   <section class="hero">
-    <div class="hero__still" aria-hidden="true"><span class="vf vf--tl"></span><span class="vf vf--tr"></span><span class="vf vf--bl"></span><span class="vf vf--br"></span></div>
+    <video class="hero__media" src="montage.mp4" poster="montage.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap hero__body">
       <p class="eyebrow">Game clipping for Windows</p>
@@ -183,11 +187,11 @@ footer a:hover { color: #fff; }
         <a class="link" href="#features">What it does</a>
       </div>
     </div>
-    
+    <div class="wrap games" aria-label="Games in the video"><button class="game" type="button" data-start="0.0" data-end="4.0"><i></i><b>01</b>CS2</button><button class="game" type="button" data-start="4.0" data-end="8.0"><i></i><b>02</b>Rainbow Six Siege</button><button class="game" type="button" data-start="8.0" data-end="12.0"><i></i><b>03</b>Shift At Midnight</button><button class="game" type="button" data-start="12.0" data-end="16.0"><i></i><b>04</b>Fears to Fathom</button><button class="game" type="button" data-start="16.0" data-end="20.0"><i></i><b>05</b>Silent Hill f</button><button class="game" type="button" data-start="20.0" data-end="24.0"><i></i><b>06</b>Call of Duty</button></div>
   </section>
 
   <section class="wrap block" id="features">
-    <div class="card"><div class="card__still"></div><span class="vf vf--tl"></span><span class="vf vf--tr"></span><span class="vf vf--bl"></span><span class="vf vf--br"></span><span class="card__tag"><i></i>Recording</span></div>
+    <div class="card"><video src="app-library.mp4" muted loop playsinline preload="metadata" aria-label="Your clips in Clipz"></video></div>
     <div>
       <p class="eyebrow">Recording</p>
       <h2 class="big"><span>Always</span><span class="o">ready</span></h2>
@@ -197,7 +201,7 @@ footer a:hover { color: #fff; }
   </section>
 
   <section class="wrap block block--flip">
-    <div class="card"><div class="card__still"></div><span class="vf vf--tl"></span><span class="vf vf--tr"></span><span class="vf vf--bl"></span><span class="vf vf--br"></span><span class="card__tag"><i></i>Editing</span></div>
+    <div class="card"><video src="app-editing.mp4" muted loop playsinline preload="metadata" aria-label="The editor in Clipz"></video></div>
     <div>
       <p class="eyebrow">Editing</p>
       <h2 class="big"><span>Cut it</span><span class="o">your way</span></h2>
@@ -207,7 +211,7 @@ footer a:hover { color: #fff; }
   </section>
 
   <section class="wrap block">
-    <div class="card"><div class="card__still"></div><span class="vf vf--tl"></span><span class="vf vf--tr"></span><span class="vf vf--bl"></span><span class="vf vf--br"></span><span class="card__tag"><i></i>Sharing</span></div>
+    <div class="card"><video src="app-sharing.mp4" muted loop playsinline preload="metadata" aria-label="Sending to Discord in Clipz"></video></div>
     <div>
       <p class="eyebrow">Sharing</p>
       <h2 class="big"><span>Share it</span><span class="o">fast</span></h2>
