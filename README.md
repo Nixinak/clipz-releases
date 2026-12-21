@@ -14,7 +14,7 @@ Clipz quietly records in the background, so when something worth keeping happens
 <p align="center"><img src="docs/app-library.gif" width="32%" alt="Your clips"> <img src="docs/app-editing.gif" width="32%" alt="The editor"> <img src="docs/app-sharing.gif" width="32%" alt="Sending to Discord"></p>
 
 - **Always ready.** Records in the background without getting in the way of your game. Press a key and the last moments are saved.
-- **Yours to edit.** Trim, rename and set each sound track's volume, and hear it change while you drag. The original is always kept.
+- **Yours to edit.** Trim, rename, change the speed of any part, and set each sound track's volume, and hear it change while you drag. The original is always kept.
 - **Easy to share.** Get a clip to your friends on Discord in a couple of clicks.
 - **Clear sound.** Your voice and the game are kept apart, with a cleaner mic.
 
@@ -29,10 +29,8 @@ Coming soon: sharing straight to YouTube, TikTok, Instagram, X and Twitch.
 ## New in 0.6
 
 - **A new look and logo:** calm, rounded, with one accent, record red.
-- **A sidebar with names** (Home, Clips, Recordings, Sent, Studio). Fold it to icons with **Ctrl+B**.
 - **Switch monitors from the sidebar:** pick what's recorded and it switches right away, without stopping the replay buffer.
 - **Track volumes you hear right away** in the editor, while you drag.
-- **A small starting window** while Clipz opens.
 
 ## Get it
 
