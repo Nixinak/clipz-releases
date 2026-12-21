@@ -16,171 +16,178 @@
 <meta property="og:image:alt" content="Clipz: every play, kept.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://nixinak.github.io/clipz-releases/share.jpg">
-<!-- The colour of the stripe next to the link in Discord. -->
-<meta name="theme-color" content="#ffffff">
+<!-- The colour of the stripe next to the link in Discord: the record red. -->
+<meta name="theme-color" content="#ff3b3b">
 <link rel="icon" href="clipz.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Onest:wght@400..600&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #fff;
-  --ink-2: rgb(255 255 255 / 0.62);
-  --ink-3: rgb(255 255 255 / 0.38);
-  --line: rgb(255 255 255 / 0.14);
-  --panel: #0c0c0e;
-  --display: 'Unbounded', system-ui, sans-serif;
-  --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --body: 'Onest', system-ui, sans-serif;
-  --wrap: min(1240px, 100% - 56px);
+  --bg: #0a0a0b;
+  --surface: #141416;
+  --surface-2: #1d1d20;
+  --line: #2a2a2e;
+  --text: #f5f5f4;
+  --text-2: #a1a1a6;
+  --text-3: #86868c;
+  --red: #ff3b3b;
+  --display: 'Plus Jakarta Sans', 'Segoe UI Variable Display', system-ui, sans-serif;
+  --body: 'Inter', 'Segoe UI Variable Text', system-ui, sans-serif;
+  --wrap: min(1200px, 100% - 48px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --cut: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: #000; }
-body { margin: 0; background: #000; color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; color-scheme: dark; overflow-x: hidden; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; color-scheme: dark; overflow-x: hidden; }
 a { color: inherit; }
 img, video { display: block; }
-:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 8px; }
 .wrap { width: var(--wrap); margin-inline: auto; }
 
-/* labels: condensed capitals */
-.eyebrow { margin: 0; font: 600 14px/1 var(--cond); letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-2); }
-.cond { font-family: var(--cond); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-
-/* headings: extended capitals, the second line grey */
-.big { margin: 0; font: 900 clamp(48px, 7.2vw, 104px)/0.92 var(--display); letter-spacing: -0.02em; text-transform: uppercase; }
-.big span { display: block; }
-.big .o { color: #6c6c76; }
+/* type */
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
+.h1 { font-size: clamp(54px, 8vw, 112px); line-height: 1.02; }
+.h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.04; }
+.dim { color: var(--text-2); }
+.label { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 15px/1 var(--body); color: var(--text-2); }
+.label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.label--plain::before { display: none; }
+.text { max-width: 33em; margin: 22px 0 0; color: var(--text-2); }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 28px 18px 24px; border: 0; clip-path: var(--cut); font: 700 17px/1 var(--cond); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: #000; background: #fff; transition: background 0.2s; }
-.btn:hover { background: #d9d9de; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border-radius: 12px; font: 600 16px/1 var(--body); text-decoration: none; white-space: nowrap; color: var(--bg); background: var(--text); transition: background 0.2s, transform 0.2s var(--ease); }
+.btn:hover { background: #dcdcda; }
+.btn:active { transform: scale(0.98); }
 .btn svg { width: 18px; height: 18px; }
-.btn--dark { color: #fff; background: #000; }
-.btn--dark:hover { background: #26262b; }
-.link { font: 600 16px/1 var(--cond); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
-.link:hover { color: var(--ink-2); }
+.btn--small { padding: 10px 16px; font-size: 15px; border-radius: 10px; }
+.btn--quiet { color: var(--text); background: rgb(245 245 244 / 0.1); }
+.btn--quiet:hover { background: rgb(245 245 244 / 0.16); }
+.meta { font-size: 14px; color: var(--text-3); }
 
 /* top bar */
 .nav { position: absolute; z-index: 5; inset: 0 0 auto 0; }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 88px; border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 900 22px/1 var(--display); letter-spacing: -0.01em; text-transform: uppercase; }
-.brand img { width: 38px; height: 38px; }
-.nav nav { display: flex; align-items: center; gap: 30px; }
-.nav nav a { font: 600 15px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--ink-2); }
-.nav nav a:hover { color: #fff; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font: 800 22px/1 var(--display); letter-spacing: -0.015em; }
+.logo { width: 28px; height: 25px; flex: none; }
+.nav nav { display: flex; align-items: center; gap: 6px; }
+.nav nav a:not(.btn) { padding: 9px 14px; border-radius: 10px; font: 500 15px/1 var(--body); text-decoration: none; color: var(--text-2); }
+.nav nav a:not(.btn):hover { color: var(--text); background: rgb(245 245 244 / 0.08); }
+.nav .btn { margin-left: 10px; }
 
-/* hero */
-.hero { position: relative; min-height: max(720px, 100svh); display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
-.hero__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; background: #0b0b0d; }
-.hero__still .vf { width: 7%; }
-.hero__still .vf--tl, .hero__still .vf--bl { left: 58%; }
-.hero__still .vf--tl, .hero__still .vf--tr { top: 24%; }
-.hero__still .vf--bl, .hero__still .vf--br { bottom: 24%; }
-.hero__still .vf--tr, .hero__still .vf--br { right: 9%; }
-.hero__still { position: absolute; inset: 0; z-index: -2; background: radial-gradient(50% 60% at 70% 45%, #2a2a2f, transparent 70%), radial-gradient(40% 50% at 85% 80%, #1c1c20, transparent 70%), #08080a; }
-.hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.7) 38%, rgb(0 0 0 / 0.15) 70%), linear-gradient(0deg, #000 0%, transparent 32%), linear-gradient(180deg, rgb(0 0 0 / 0.6), transparent 22%); }
-.hero__body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 150px 0 40px; }
-.hero h1 { margin-top: 22px; }
-.hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 48px; }
-.meta { font-size: 14px; color: var(--ink-3); }
+/* hero: the montage behind the title */
+.hero { position: relative; min-height: max(700px, 100svh); display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+.hero__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; background: var(--surface); }
+.hero__still { position: absolute; inset: 0; z-index: -2; background: radial-gradient(50% 60% at 70% 45%, #2a2a2f, transparent 70%), radial-gradient(40% 50% at 85% 80%, #1c1c20, transparent 70%), var(--bg); }
+.hero__shade { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgb(10 10 11 / 0.94) 0%, rgb(10 10 11 / 0.72) 40%, rgb(10 10 11 / 0.12) 75%),
+  linear-gradient(0deg, var(--bg) 0%, transparent 34%),
+  linear-gradient(180deg, rgb(10 10 11 / 0.6), transparent 24%); }
+.hero__body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 140px 0 40px; }
+.hero h1 { margin-top: 24px; }
+.hero .text { font-size: 19px; max-width: 28em; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 36px; }
 
 /* the games in the montage */
-.games { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 18px; padding-bottom: 36px; }
-.game { position: relative; display: flex; align-items: center; gap: 14px; padding: 20px 0 4px; border: 0; background: none; color: var(--ink-3); cursor: pointer; text-align: left; font: 600 15px/1 var(--cond); letter-spacing: 0.12em; text-transform: uppercase; }
-.game::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--line); }
-.game i { position: absolute; top: 0; left: 0; height: 2px; width: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
-.game b { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 1px solid var(--line); font-weight: 600; }
-.game.is-on { color: #fff; }
-.game.is-on b { border-color: #fff; }
+.games { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 16px; padding-bottom: 34px; }
+.game { position: relative; padding: 16px 0 2px; border: 0; background: none; color: var(--text-3); cursor: pointer; text-align: left; font: 500 14px/1.2 var(--body); transition: color 0.2s; }
+.game::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: rgb(245 245 244 / 0.16); }
+.game i { position: absolute; top: 0; left: 0; height: 3px; width: 100%; border-radius: 3px; background: var(--text); transform: scaleX(0); transform-origin: 0 50%; }
+.game.is-on { color: var(--text); }
+.game:hover { color: var(--text); }
 
-/* blocks: a clip card and a heading */
-.block { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 110px); align-items: center; padding: clamp(80px, 13vh, 150px) 0 0; }
+/* blocks: an app recording and what it shows */
+.block { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; padding: clamp(80px, 13vh, 140px) 0 0; }
 .block--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .block--flip .card { order: 2; }
-.card { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 22px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
-.card video { width: 100%; height: 100%; object-fit: cover; }
-.card__still { position: absolute; inset: 0; background: radial-gradient(60% 50% at 40% 55%, #2c2c31, transparent 70%), radial-gradient(40% 40% at 75% 25%, #1f1f24, transparent 70%), #0b0b0d; }
-.card__tag { display: none; position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 12px; clip-path: var(--cut); font: 600 14px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: #000; background: #fff; }
-.card__tag i { width: 8px; height: 8px; border-radius: 50%; background: #ff3b4f; }
-.vf { position: absolute; width: 16%; aspect-ratio: 1; border: 0 solid rgb(255 255 255 / 0.9); }
-.vf--tl { left: 9%; top: 9%; border-width: 4px 0 0 4px; border-top-left-radius: 18px; }
-.vf--tr { right: 9%; top: 9%; border-width: 4px 4px 0 0; border-top-right-radius: 18px; }
-.vf--bl { left: 9%; bottom: 9%; border-width: 0 0 4px 4px; border-bottom-left-radius: 18px; }
-.vf--br { right: 9%; bottom: 9%; border-width: 0 4px 4px 0; border-bottom-right-radius: 18px; }
-.block h2 { margin-top: 18px; font-size: clamp(40px, 4.6vw, 72px); }
-.block p.text { max-width: 34em; margin: 26px 0 0; color: var(--ink-2); }
+.block h2 { margin-top: 18px; }
+.card { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgb(0 0 0 / 0.9); }
+.card video, .card img { width: 100%; height: 100%; object-fit: cover; }
+.card__still { position: absolute; inset: 0; background: radial-gradient(60% 50% at 40% 55%, #2c2c31, transparent 70%), var(--surface); }
 
-/* hexagon tiles */
-.hexes { display: flex; flex-wrap: wrap; gap: 18px 4px; margin: 40px 0 0; padding: 0; list-style: none; }
-.hexes li { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 96px; text-align: center; font: 600 13px/1.15 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
-.hex { position: relative; display: grid; place-items: center; width: 76px; height: 86px; color: #fff; }
-.hex::before, .hex::after { content: ''; position: absolute; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-.hex::before { inset: 0; background: rgb(255 255 255 / 0.22); }
-.hex::after { inset: 1.5px; background: #0d0d10; }
-.hex svg, .hex span { position: relative; z-index: 1; width: 26px; height: 26px; }
-.hex span { width: auto; height: auto; font: 700 13px/1 var(--cond); letter-spacing: 0.08em; }
-.hexes li.is-on .hex::after { background: #fff; }
-.hexes li.is-on .hex { color: #000; }
-.hexes li.is-on { color: #fff; }
-.hexes small { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+/* chips: what's in each part */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
+.chips li { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: 12px; font: 500 15px/1.2 var(--body); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.chips .ic { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; color: var(--text); background: var(--surface-2); font: 700 11px/1 var(--body); letter-spacing: 0.02em; }
+.chips svg { width: 16px; height: 16px; }
+.chips small { margin-left: 2px; font-size: 13px; color: var(--text-3); }
+.chips li.is-on { color: var(--bg); background: var(--text); box-shadow: none; }
+.chips li.is-on .ic { color: var(--text); background: var(--bg); }
+.chips li.is-on small { color: rgb(10 10 11 / 0.6); }
+.chips li.is-soon { color: var(--text-2); }
 
-/* get it */
-.get { position: relative; margin-top: clamp(90px, 14vh, 160px); padding: clamp(40px, 7vw, 90px); color: #000; background: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); }
-.get__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 80px; align-items: end; }
-.get .big .o { color: #a3a3ad; }
-.get .eyebrow { color: rgb(0 0 0 / 0.55); }
-.steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.steps li { display: flex; align-items: center; gap: 18px; font: 600 19px/1.2 var(--cond); letter-spacing: 0.06em; text-transform: uppercase; }
-.steps b { display: grid; place-items: center; width: 44px; height: 44px; flex: none; color: #fff; background: #000; clip-path: var(--cut); font-weight: 700; }
-.get .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
-.get .meta { color: rgb(0 0 0 / 0.55); }
-/* On the white panel: hover must stay dark (it was white on white). */
-.get .btn:hover { background: #2a2a30; }
-.get .link:hover { color: rgb(0 0 0 / 0.6); }
+/* themes */
+.themes__pick { display: inline-flex; gap: 4px; margin-top: 30px; padding: 4px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.themes__pick button { display: flex; align-items: center; gap: 9px; padding: 9px 14px 9px 10px; border: 0; border-radius: 10px; font: 500 15px/1 var(--body); color: var(--text-2); background: none; cursor: pointer; }
+.themes__pick button:hover { color: var(--text); }
+.themes__pick button[aria-pressed='true'] { color: var(--bg); background: var(--text); }
+.sw { display: flex; width: 22px; height: 22px; flex: none; overflow: hidden; border-radius: 7px; box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.35); }
+.sw i { flex: 1; }
+.themes__note { margin: 14px 0 0; font-size: 15px; color: var(--text-3); }
+.card--themes img { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s var(--ease); }
+.card--themes img.is-on { opacity: 1; }
+.new { display: grid; gap: 12px; margin: 36px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid var(--line); }
+.new li { display: flex; gap: 12px; color: var(--text-2); font-size: 16px; line-height: 1.45; }
+.new li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--text-3); }
+.new b { color: var(--text); font-weight: 600; }
+
+/* get it: the app's "Ready to clip" card */
+.get { position: relative; overflow: hidden; margin-top: clamp(96px, 14vh, 160px); padding: clamp(36px, 6vw, 80px); border-radius: 28px; background: radial-gradient(60% 90% at 0% 0%, rgb(255 59 59 / 0.2), transparent 70%), var(--surface); box-shadow: inset 0 0 0 1px var(--line); isolation: isolate; }
+.get .vf { position: absolute; width: 34px; height: 34px; border: 0 solid rgb(245 245 244 / 0.34); }
+.get .vf--tl { left: 18px; top: 18px; border-width: 3px 0 0 3px; border-top-left-radius: 14px; }
+.get .vf--tr { right: 18px; top: 18px; border-width: 3px 3px 0 0; border-top-right-radius: 14px; }
+.get .vf--bl { left: 18px; bottom: 18px; border-width: 0 0 3px 3px; border-bottom-left-radius: 14px; }
+.get .vf--br { right: 18px; bottom: 18px; border-width: 0 3px 3px 0; border-bottom-right-radius: 14px; }
+.get__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 80px; align-items: center; }
+.get h2 { display: flex; align-items: center; gap: 0.32em; margin-top: 16px; }
+.get h2::before { content: ''; width: 0.2em; height: 0.2em; flex: none; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0.12em rgb(255 59 59 / 0.18); }
+.steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; border-radius: 14px; font: 500 17px/1.3 var(--body); background: rgb(245 245 244 / 0.05); }
+.steps b { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; font: 800 16px/1 var(--display); color: var(--bg); background: var(--text); }
 
 /* other projects */
-.projects { padding-top: clamp(90px, 14vh, 150px); }
-.projects h2 { font-size: clamp(34px, 4vw, 56px); }
-.projects__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
-.project { display: flex; align-items: center; gap: 18px; padding: 18px 22px 18px 18px; text-decoration: none; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); clip-path: var(--cut); }
-a.project:hover { background: #151518; }
-.project img { width: 60px; height: 60px; flex: none; border-radius: 14px; }
-.project img[src="clipz.png"] { border-radius: 0; }
-.project b { display: block; font: 800 17px/1.2 var(--display); text-transform: uppercase; }
-.project span span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 15px; }
-.project em { margin-left: auto; padding-left: 12px; font: 600 14px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; white-space: nowrap; color: var(--ink-3); }
-a.project em { color: #fff; }
+.projects { padding-top: clamp(96px, 14vh, 150px); }
+.projects__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+.project { display: flex; align-items: center; gap: 18px; padding: 16px 22px 16px 16px; border-radius: 20px; text-decoration: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.2s; }
+a.project:hover { background: var(--surface-2); }
+.project img { width: 56px; height: 56px; flex: none; border-radius: 14px; }
+.project b { display: block; font: 800 18px/1.2 var(--display); letter-spacing: -0.015em; }
+.project span span { display: block; margin-top: 3px; color: var(--text-2); font-size: 15px; }
+.project em { margin-left: auto; padding-left: 12px; font: 500 14px/1 var(--body); font-style: normal; white-space: nowrap; color: var(--text-3); }
+a.project em { color: var(--text); }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--line); font: 600 14px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-footer nav { display: flex; gap: 24px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-3); }
+footer nav { display: flex; gap: 22px; }
 footer a { text-decoration: none; }
-footer a:hover { color: #fff; }
+footer a:hover { color: var(--text); }
 
 @media (max-width: 900px) {
-  .nav nav a:not(.nav__get) { display: none; }
+  .nav nav a:not(.btn) { display: none; }
   .block, .block--flip, .get__grid { grid-template-columns: 1fr; }
   .block--flip .card { order: 0; }
-  .card { aspect-ratio: 16 / 11; }
   .games { display: none; }
   .projects__list { grid-template-columns: 1fr; }
-  .hero__shade { background: linear-gradient(0deg, #000 8%, rgb(0 0 0 / 0.55) 60%, rgb(0 0 0 / 0.7)); }
+  .hero__shade { background: linear-gradient(0deg, var(--bg) 6%, rgb(10 10 11 / 0.6) 60%, rgb(10 10 11 / 0.75)); }
 }
 @media (max-width: 520px) {
+  :root { --wrap: calc(100% - 36px); }
   .project em { display: none; }
-  .hexes li { width: 92px; }
+  .themes__pick { display: flex; }
+  .themes__pick button { flex: 1; justify-content: center; padding-inline: 8px; }
+  .get .vf { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card--themes img { transition: none; } }
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#"><img src="clipz.png" alt="" width="38" height="38">Clipz</a>
+    <a class="brand" href="#"><svg class="logo" viewBox="200 200 700 624" aria-hidden="true"><path d="M720 248H368Q248 248 248 368V656Q248 776 368 776H720" fill="none" stroke="currentColor" stroke-width="112" stroke-linecap="square"/><path d="M454 404V620L640 512Z" fill="currentColor" stroke="currentColor" stroke-width="36" stroke-linejoin="round"/><circle cx="800" cy="512" r="58" fill="#ff3b3b"/></svg>Clipz</a>
     <nav aria-label="Main">
       <a href="#features">What it does</a>
+      <a href="#themes">Themes</a>
       <a href="#projects">Other projects</a>
-      <a class="nav__get" href="#download">Download</a>
+      <a class="btn btn--small" href="#download">Download</a>
     </nav>
   </div>
 </header>
@@ -190,70 +197,87 @@ footer a:hover { color: #fff; }
     <video class="hero__media" src="montage.mp4" poster="montage.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap hero__body">
-      <p class="eyebrow">Game clipping for Windows</p>
-      <h1 class="big"><span>Every</span><span>play</span><span class="o">kept.</span></h1>
+      <p class="label">Game clipping for Windows</p>
+      <h1 class="h1">Every play,<br><span class="dim">kept.</span></h1>
+      <p class="text">Clipz quietly records in the background, so when something worth keeping happens, it's already saved.</p>
       <div class="cta">
         <a class="btn dl" href="https://github.com/Nixinak/clipz-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
-        <a class="link" href="#features">What it does</a>
+        <a class="btn btn--quiet" href="#features">See what it does</a>
       </div>
     </div>
-    <div class="wrap games" aria-label="Games in the video"><button class="game" type="button" data-start="0.0" data-end="4.0"><i></i><b>01</b>CS2</button><button class="game" type="button" data-start="4.0" data-end="8.0"><i></i><b>02</b>Rainbow Six Siege</button><button class="game" type="button" data-start="8.0" data-end="12.0"><i></i><b>03</b>Shift At Midnight</button><button class="game" type="button" data-start="12.0" data-end="16.0"><i></i><b>04</b>Fears to Fathom</button><button class="game" type="button" data-start="16.0" data-end="20.0"><i></i><b>05</b>Silent Hill f</button><button class="game" type="button" data-start="20.0" data-end="24.0"><i></i><b>06</b>Call of Duty</button></div>
+    <div class="wrap games" aria-label="Games in the video"><button class="game" type="button" data-start="0.0" data-end="4.0"><i></i>CS2</button><button class="game" type="button" data-start="4.0" data-end="8.0"><i></i>Rainbow Six Siege</button><button class="game" type="button" data-start="8.0" data-end="12.0"><i></i>Shift At Midnight</button><button class="game" type="button" data-start="12.0" data-end="16.0"><i></i>Fears to Fathom</button><button class="game" type="button" data-start="16.0" data-end="20.0"><i></i>Silent Hill f</button><button class="game" type="button" data-start="20.0" data-end="24.0"><i></i>Call of Duty</button></div>
   </section>
 
   <section class="wrap block" id="features">
     <div class="card"><video src="app-library.mp4" muted loop playsinline preload="metadata" aria-label="Your clips in Clipz"></video></div>
     <div>
-      <p class="eyebrow">Recording</p>
-      <h2 class="big"><span>Always</span><span class="o">ready</span></h2>
-      <p class="text">Clipz keeps the last moments of your game and stays out of the way while you play. When something happens, it's already there.</p>
-      <ul class="hexes"><li class=""><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span><span>Background</span></li><li class=""><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></span><span>Any resolution</span></li><li class=""><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Light on FPS</span></li><li class=""><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span>Full screen</span></li></ul>
+      <p class="label">Recording</p>
+      <h2 class="h2">Always ready.</h2>
+      <p class="text">Clipz keeps the last moments of your game and stays out of the way while you play. Press a key and it's saved. Switch what's recorded from the sidebar without stopping.</p>
+      <ul class="chips"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>In the background</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></span>Any resolution</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Light on FPS</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Full screen games</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span>Switch monitors</li></ul>
     </div>
   </section>
 
   <section class="wrap block block--flip">
     <div class="card"><video src="app-editing.mp4" muted loop playsinline preload="metadata" aria-label="The editor in Clipz"></video></div>
     <div>
-      <p class="eyebrow">Editing</p>
-      <h2 class="big"><span>Cut it</span><span class="o">your way</span></h2>
-      <p class="text">Trim it, name it and balance the sound. The original always stays, so you can change your mind later.</p>
-      <ul class="hexes"><li class=""><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span>Trim</span></li><li class=""><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></span><span>Names</span></li><li class=""><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg></span><span>Sound</span></li><li class=""><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><span>Restore</span></li></ul>
+      <p class="label">Editing</p>
+      <h2 class="h2">Cut it your way.</h2>
+      <p class="text">Trim it, name it and set each sound track's volume, and hear it change while you drag. The original always stays, so you can change your mind later.</p>
+      <ul class="chips"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span>Trim</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></span>Names</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg></span>Track volumes</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span>Restore</li></ul>
     </div>
   </section>
 
   <section class="wrap block">
     <div class="card"><video src="app-sharing.mp4" muted loop playsinline preload="metadata" aria-label="Sending to Discord in Clipz"></video></div>
     <div>
-      <p class="eyebrow">Sharing</p>
-      <h2 class="big"><span>Share it</span><span class="o">fast</span></h2>
+      <p class="label">Sharing</p>
+      <h2 class="h2">Share it fast.</h2>
       <p class="text">Get a clip to your friends in a couple of clicks, while you keep playing. More apps are on the way.</p>
-      <ul class="hexes"><li class="is-on"><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><span>Discord<small>Now</small></span></li><li class=""><span class="hex"><span>YT</span></span><span>YouTube<small>Soon</small></span></li><li class=""><span class="hex"><span>TT</span></span><span>TikTok<small>Soon</small></span></li><li class=""><span class="hex"><span>IG</span></span><span>Instagram<small>Soon</small></span></li><li class=""><span class="hex"><span>X</span></span><span>X<small>Soon</small></span></li><li class=""><span class="hex"><span>TW</span></span><span>Twitch<small>Soon</small></span></li></ul>
+      <ul class="chips"><li class="is-on"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>Discord<small>Now</small></li><li class="is-soon"><span class="ic" aria-hidden="true">YT</span>YouTube<small>Soon</small></li><li class="is-soon"><span class="ic" aria-hidden="true">TT</span>TikTok<small>Soon</small></li><li class="is-soon"><span class="ic" aria-hidden="true">IG</span>Instagram<small>Soon</small></li><li class="is-soon"><span class="ic" aria-hidden="true">X</span>X<small>Soon</small></li><li class="is-soon"><span class="ic" aria-hidden="true">TW</span>Twitch<small>Soon</small></li></ul>
+    </div>
+  </section>
+
+  <section class="wrap block block--flip" id="themes">
+    <div class="card card--themes"><img src="app-theme-dark.jpg" data-theme="dark" alt="Clipz in the Dark theme" width="1280" height="800" class="is-on"><img src="app-theme-light.jpg" data-theme="light" alt="Clipz in the Light theme" width="1280" height="800" loading="lazy"><img src="app-theme-ultraviolet.jpg" data-theme="ultraviolet" alt="Clipz in the Ultraviolet theme" width="1280" height="800" loading="lazy"></div>
+    <div>
+      <p class="label">Appearance</p>
+      <h2 class="h2">Three themes.</h2>
+      <p class="text">Pick one in Settings, and Clipz opens straight in it.</p>
+      <div class="themes__pick" role="group" aria-label="Theme"><button type="button" data-theme="dark" data-note="Near black, easy on the eyes" aria-pressed="true"><span class="sw" aria-hidden="true"><i style="background:#0a0a0b"></i><i style="background:#1d1d20"></i><i style="background:#ff3b3b"></i></span>Dark</button><button type="button" data-theme="light" data-note="Paper white, for bright rooms" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#f6f6f4"></i><i style="background:#ffffff"></i><i style="background:#d92626"></i></span>Light</button><button type="button" data-theme="ultraviolet" data-note="Deep violet, a little louder" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#120b27"></i><i style="background:#251b45"></i><i style="background:#b79cff"></i></span>Ultraviolet</button></div>
+      <p class="themes__note">Near black, easy on the eyes</p>
+      <ul class="new" aria-label="New in Clipz 0.6">
+        <li><span><b>A sidebar with names.</b> Fold it to icons with Ctrl+B.</span></li>
+        <li><span><b>A small starting window</b> while Clipz opens.</span></li>
+      </ul>
     </div>
   </section>
 
   <div class="wrap">
     <section class="get" id="download">
+      <span class="vf vf--tl"></span><span class="vf vf--tr"></span><span class="vf vf--bl"></span><span class="vf vf--br"></span>
       <div class="get__grid">
         <div>
-          <p class="eyebrow">Free for Windows 10 and 11</p>
-          <h2 class="big"><span>Get</span><span class="o">Clipz</span></h2>
+          <p class="label label--plain">Free for Windows 10 and 11</p>
+          <h2 class="h2">Get Clipz</h2>
+          <div class="cta">
+            <a class="btn dl" href="https://github.com/Nixinak/clipz-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+            <a class="btn btn--quiet" href="https://github.com/Nixinak/clipz-releases/releases">All versions</a>
+          </div>
+          <p class="meta dl__meta" style="margin:16px 0 0">Free</p>
         </div>
         <ol class="steps">
-          <li><b>01</b>Download the installer</li>
-          <li><b>02</b>Run it, Clipz starts with Windows</li>
-          <li><b>03</b>Play. The moments are kept for you</li>
+          <li><b>1</b>Download the installer</li>
+          <li><b>2</b>Run it. Clipz starts with Windows</li>
+          <li><b>3</b>Play. The moments are kept for you</li>
         </ol>
-      </div>
-      <div class="cta">
-        <a class="btn btn--dark dl" href="https://github.com/Nixinak/clipz-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
-        <a class="link" href="https://github.com/Nixinak/clipz-releases/releases">All versions</a>
-        <span class="meta dl__meta">Free</span>
       </div>
     </section>
   </div>
 
   <section class="wrap projects" id="projects">
-    <h2 class="big">Other projects</h2>
-    <div class="projects__list"><div class="project"><img src="clipz.png" alt="" width="60" height="60"><span><b>Clipz</b><span>Game clipping for Windows.</span></span><em>You are here</em></div><a class="project" href="https://nixinak.github.io/pulsemusic-releases/"><img src="pulse.png" alt="" width="60" height="60"><span><b>Pulse Music</b><span>A desktop app for Spotify.</span></span><em>Visit</em></a></div>
+    <h2 class="h2">Other projects</h2>
+    <div class="projects__list"><div class="project"><img src="clipz.png" alt="" width="56" height="56"><span><b>Clipz</b><span>Game clipping for Windows.</span></span><em>You are here</em></div><a class="project" href="https://nixinak.github.io/pulsemusic-releases/"><img src="pulse.png" alt="" width="56" height="56"><span><b>Pulse Music</b><span>A desktop app for Spotify.</span></span><em>Visit</em></a></div>
   </section>
 </main>
 
@@ -288,6 +312,14 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
   else v.pause()
 }), { threshold: 0.25 })
 document.querySelectorAll('.card video').forEach((v) => io.observe(v))
+// The theme picker swaps the picture.
+const pick = [...document.querySelectorAll('.themes__pick button')]
+const note = document.querySelector('.themes__note')
+pick.forEach((b) => b.addEventListener('click', () => {
+  pick.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+  document.querySelectorAll('.card--themes img').forEach((i) => i.classList.toggle('is-on', i.dataset.theme === b.dataset.theme))
+  if (note) note.textContent = b.dataset.note
+}))
 // The newest version and its installer, from GitHub.
 fetch('https://api.github.com/repos/Nixinak/clipz-releases/releases/latest')
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
