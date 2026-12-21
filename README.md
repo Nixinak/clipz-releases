@@ -15,10 +15,10 @@ Clipz quietly records in the background, so when something worth keeping happens
 
 - **Always ready.** Records in the background without getting in the way of your game. Press a key and the last moments are saved.
 - **Yours to edit.** Trim, rename, change the speed of any part, and set each sound track's volume, and hear it change while you drag. The original is always kept.
-- **Easy to share.** Get a clip to your friends on Discord in a couple of clicks.
+- **Easy to share.** Get a clip to your friends on Discord in a couple of clicks, or make it ready for YouTube, TikTok and Instagram, upright with your webcam on top and the game below.
 - **Clear sound.** Your voice and the game are kept apart, with a cleaner mic.
 
-Coming soon: sharing straight to YouTube, TikTok, Instagram, X and Twitch.
+Coming soon: X and Twitch.
 
 ## Three themes
 
