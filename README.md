@@ -1,28 +1,42 @@
 <p align="center">
-  <img src="docs/clipz.png" width="112" height="112" alt="">
+  <img src="docs/banner.png" width="100%" alt="Clipz: every play, kept.">
 </p>
-<h1 align="center">Clipz</h1>
-<p align="center">Game clipping for Windows.</p>
 <p align="center">
   <a href="https://github.com/Nixinak/clipz-releases/releases/latest"><b>Download for Windows</b></a>
-  &nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://nixinak.github.io/clipz-releases/">Website</a>
-  &nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/Nixinak/clipz-releases/releases">Release notes</a>
 </p>
 
-Clipz quietly records in the background, so when something worth keeping happens, it's already saved.
+Clipz quietly records in the background, so when something worth keeping happens, it's already saved. Game clipping for Windows, free.
 
 <p align="center"><img src="docs/app-library.gif" width="32%" alt="Your clips"> <img src="docs/app-editing.gif" width="32%" alt="The editor"> <img src="docs/app-sharing.gif" width="32%" alt="Sending to Discord"></p>
 
-- **Always ready.** Records in the background without getting in the way of your game.
-- **Yours to edit.** Cut, rename and tune the sound. The original is always kept.
-- **Easy to share.** Get a clip to your friends in a couple of clicks.
+- **Always ready.** Records in the background without getting in the way of your game. Press a key and the last moments are saved.
+- **Yours to edit.** Trim, rename and set each sound track's volume, and hear it change while you drag. The original is always kept.
+- **Easy to share.** Get a clip to your friends on Discord in a couple of clicks.
 - **Clear sound.** Your voice and the game are kept apart, with a cleaner mic.
 
 Coming soon: sharing straight to YouTube, TikTok, Instagram, X and Twitch.
 
-Free for Windows 10 and 11. Works with most graphics cards from the last few years, and keeps itself up to date.
+## Three themes
+
+<p align="center"><img src="docs/app-themes.png" width="100%" alt="Clipz in the Dark, Light and Ultraviolet themes"></p>
+
+*Dark*, *Light* and *Ultraviolet*. Pick one in Settings → Appearance, and Clipz opens straight in it.
+
+## New in 0.6
+
+- **A new look and logo:** calm, rounded, with one accent, record red.
+- **A sidebar with names** (Home, Clips, Recordings, Sent, Studio). Fold it to icons with **Ctrl+B**.
+- **Switch monitors from the sidebar:** pick what's recorded and it switches right away, without stopping the replay buffer.
+- **Track volumes you hear right away** in the editor, while you drag.
+- **A small starting window** while Clipz opens.
+
+## Get it
+
+Free for Windows 10 and 11. Works with most graphics cards from the last few years, and keeps itself up to date. [Download the installer](https://github.com/Nixinak/clipz-releases/releases/latest), run it, and play.
 
 ## Other projects
 
