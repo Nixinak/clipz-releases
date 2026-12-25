@@ -141,6 +141,12 @@ h1, h2 { margin: 0; font-family: var(--display); font-weight: 800; letter-spacin
 .get__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 80px; align-items: center; }
 .get h2 { display: flex; align-items: center; gap: 0.32em; margin-top: 16px; }
 .get h2::before { content: ''; width: 0.2em; height: 0.2em; flex: none; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0.12em rgb(255 59 59 / 0.18); }
+.more { padding-top: clamp(80px, 13vh, 140px); }
+.more dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 40px 0 0; }
+.more dt { display: grid; gap: 16px; font: 800 19px/1.25 var(--display); letter-spacing: -0.02em; }
+.more .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.more .ic svg { width: 20px; height: 20px; }
+.more dd { margin: 8px 0 0; color: var(--text-2); }
 .steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .steps li { display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; border-radius: 14px; font: 500 17px/1.3 var(--body); background: rgb(245 245 244 / 0.05); }
 .steps b { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; font: 800 16px/1 var(--display); color: var(--bg); background: var(--text); }
@@ -165,11 +171,13 @@ footer a:hover { color: var(--text); }
   .nav nav a:not(.btn) { display: none; }
   .block, .block--flip, .get__grid { grid-template-columns: 1fr; }
   .block--flip .card { order: 0; }
+  .more dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .games { display: none; }
   .projects__list { grid-template-columns: 1fr; }
   .hero__shade { background: linear-gradient(0deg, var(--bg) 6%, rgb(10 10 11 / 0.6) 60%, rgb(10 10 11 / 0.75)); }
 }
 @media (max-width: 520px) {
+  .more dl { grid-template-columns: 1fr; }
   :root { --wrap: calc(100% - 36px); }
   .project em { display: none; }
   .themes__pick { display: flex; }
@@ -185,6 +193,7 @@ footer a:hover { color: var(--text); }
     <a class="brand" href="#"><svg class="logo" viewBox="200 200 700 624" aria-hidden="true"><path d="M720 248H368Q248 248 248 368V656Q248 776 368 776H720" fill="none" stroke="currentColor" stroke-width="112" stroke-linecap="square"/><path d="M454 404V620L640 512Z" fill="currentColor" stroke="currentColor" stroke-width="36" stroke-linejoin="round"/><circle cx="800" cy="512" r="58" fill="#ff3b3b"/></svg>Clipz</a>
     <nav aria-label="Main">
       <a href="#features">What it does</a>
+      <a href="#friends">Friends</a>
       <a href="#themes">Themes</a>
       <a href="#projects">Other projects</a>
       <a class="btn btn--small dl" href="https://github.com/Nixinak/clipz-releases/releases/latest/download/Clipz-Setup.exe">Download</a>
@@ -213,7 +222,7 @@ footer a:hover { color: var(--text); }
     <div>
       <p class="label">Recording</p>
       <h2 class="h2">Always ready.</h2>
-      <p class="text">Clipz keeps the last moments of your game and stays out of the way while you play. Press a key and it's saved. Switch what's recorded from the sidebar without stopping.</p>
+      <p class="text">Clipz keeps the last moments of your game and stays out of the way while you play. Press a key or say your phrase, and it's saved. Switch what's recorded from the sidebar without stopping.</p>
       <ul class="chips"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>In the background</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></span>Any resolution</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Light on FPS</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Full screen games</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span>Switch monitors</li></ul>
     </div>
   </section>
@@ -238,7 +247,27 @@ footer a:hover { color: var(--text); }
     </div>
   </section>
 
-  <section class="wrap block block--flip" id="themes">
+  <section class="wrap block block--flip" id="friends">
+    <div class="card"><img src="app-clip-page.jpg" alt="A clip's page: the video with likes and comments under it" width="1280" height="800" loading="lazy"></div>
+    <div>
+      <p class="label">Friends</p>
+      <h2 class="h2">On your Discord.</h2>
+      <p class="text">Log in with Discord and add Clipz to your own server. Everyone there can send clips right into its channels and see them in the app. A link opens in any browser, with likes and comments under the clip.</p>
+      <ul class="chips"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg></span>Your server</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500a6 6 0 0 1 3 5.500"/></svg></span>Friends' clips</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.500a4.200 4.200 0 0 1 7.500 2.500c0 5.400-7.500 10-7.500 10z"/></svg></span>Likes</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 19 17h-7l-4.500 3.500V17H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 5z"/></svg></span>Comments</li></ul>
+    </div>
+  </section>
+
+  <section class="wrap more">
+    <h2 class="h2">Also in Clipz</h2>
+    <dl>
+      <div><dt><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></span>Clip by voice</dt><dd>Teach it a phrase, say it, and the moment is saved. It's recognized on your PC and the sound never leaves it.</dd></div>
+      <div><dt><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg></span>Separate sound</dt><dd>The game and your microphone are on their own tracks, with noise taken out of the mic.</dd></div>
+      <div><dt><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 8 4.500-8 4.500-8-4.500zM4 13l8 4.500 8-4.500"/></svg></span>Studio</dt><dd>Scenes, your webcam, pictures and GIFs, and transitions between them.</dd></div>
+      <div><dt><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Only the game</dt><dd>Leaves Discord's and other overlays out of your clips. Needs OBS Studio installed, and some games don't allow it.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap block" id="themes">
     <div class="card card--themes"><img src="app-theme-dark.jpg" data-theme="dark" alt="Clipz in the Dark theme" width="1280" height="800" class="is-on"><img src="app-theme-light.jpg" data-theme="light" alt="Clipz in the Light theme" width="1280" height="800" loading="lazy"><img src="app-theme-ultraviolet.jpg" data-theme="ultraviolet" alt="Clipz in the Ultraviolet theme" width="1280" height="800" loading="lazy"></div>
     <div>
       <p class="label">Appearance</p>
@@ -264,7 +293,7 @@ footer a:hover { color: var(--text); }
         </div>
         <ol class="steps">
           <li><b>1</b>Download the installer</li>
-          <li><b>2</b>Run it. Clipz starts with Windows</li>
+          <li><b>2</b>Run it and log in with Discord</li>
           <li><b>3</b>Play. The moments are kept for you</li>
         </ol>
       </div>
@@ -279,7 +308,7 @@ footer a:hover { color: var(--text); }
 
 <footer class="wrap">
   <span>Made by Nix</span>
-  <nav><a href="https://github.com/Nixinak/clipz-releases/releases">Release notes</a><a href="https://github.com/Nixinak/clipz-releases">GitHub</a></nav>
+  <nav><a href="https://clipz.pulsemusic.workers.dev/terms">Terms</a><a href="https://clipz.pulsemusic.workers.dev/privacy">Privacy</a><a href="https://github.com/Nixinak/clipz-releases/releases">Release notes</a><a href="https://github.com/Nixinak/clipz-releases">GitHub</a></nav>
 </footer>
 
 <script>
