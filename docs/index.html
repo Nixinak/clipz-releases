@@ -187,7 +187,7 @@ footer a:hover { color: var(--text); }
       <a href="#features">What it does</a>
       <a href="#themes">Themes</a>
       <a href="#projects">Other projects</a>
-      <a class="btn btn--small" href="#download">Download</a>
+      <a class="btn btn--small dl" href="https://github.com/Nixinak/clipz-releases/releases/latest/download/Clipz-Setup.exe">Download</a>
     </nav>
   </div>
 </header>
@@ -201,7 +201,7 @@ footer a:hover { color: var(--text); }
       <h1 class="h1">Every play,<br><span class="dim">kept.</span></h1>
       <p class="text">Clipz quietly records in the background, so when something worth keeping happens, it's already saved.</p>
       <div class="cta">
-        <a class="btn dl" href="https://github.com/Nixinak/clipz-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+        <a class="btn dl" href="https://github.com/Nixinak/clipz-releases/releases/latest/download/Clipz-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
         <a class="btn btn--quiet" href="#features">See what it does</a>
       </div>
     </div>
@@ -233,8 +233,8 @@ footer a:hover { color: var(--text); }
     <div>
       <p class="label">Sharing</p>
       <h2 class="h2">Share it fast.</h2>
-      <p class="text">Get a clip to your friends on Discord in a couple of clicks, or make it ready for YouTube, TikTok and Instagram: upright for Shorts, TikTok and Reels, with your webcam on top and the game below, or the whole picture, or cut to fit.</p>
-      <ul class="chips"><li class="is-on"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>Discord<small>Now</small></li><li class="is-on"><span class="ic" aria-hidden="true">YT</span>YouTube<small>Now</small></li><li class="is-on"><span class="ic" aria-hidden="true">TT</span>TikTok<small>Now</small></li><li class="is-on"><span class="ic" aria-hidden="true">IG</span>Instagram<small>Now</small></li><li class="is-soon"><span class="ic" aria-hidden="true">X</span>X<small>Soon</small></li><li class="is-soon"><span class="ic" aria-hidden="true">TW</span>Twitch<small>Soon</small></li></ul>
+      <p class="text">Send a link that plays in any browser, post it on Discord in a couple of clicks, or make it ready for YouTube, TikTok and Instagram: upright for Shorts, TikTok and Reels, with your webcam on top and the game below, or the whole picture, or cut to fit.</p>
+      <ul class="chips"><li class="is-on"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>Link<small>Now</small></li><li class="is-on"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>Discord<small>Now</small></li><li class="is-on"><span class="ic" aria-hidden="true">YT</span>YouTube<small>Now</small></li><li class="is-on"><span class="ic" aria-hidden="true">TT</span>TikTok<small>Now</small></li><li class="is-on"><span class="ic" aria-hidden="true">IG</span>Instagram<small>Now</small></li><li class="is-soon"><span class="ic" aria-hidden="true">X</span>X<small>Soon</small></li><li class="is-soon"><span class="ic" aria-hidden="true">TW</span>Twitch<small>Soon</small></li></ul>
     </div>
   </section>
 
@@ -257,7 +257,7 @@ footer a:hover { color: var(--text); }
           <p class="label label--plain">Free for Windows 10 and 11</p>
           <h2 class="h2">Get Clipz</h2>
           <div class="cta">
-            <a class="btn dl" href="https://github.com/Nixinak/clipz-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+            <a class="btn dl" href="https://github.com/Nixinak/clipz-releases/releases/latest/download/Clipz-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
             <a class="btn btn--quiet" href="https://github.com/Nixinak/clipz-releases/releases">All versions</a>
           </div>
           <p class="meta dl__meta" style="margin:16px 0 0">Free</p>
@@ -316,14 +316,13 @@ pick.forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('.card--themes img').forEach((i) => i.classList.toggle('is-on', i.dataset.theme === b.dataset.theme))
   if (note) note.textContent = b.dataset.note
 }))
-// The newest version and its installer, from GitHub.
+// The newest version's number and size, from GitHub (the links always give the newest one).
 fetch('https://api.github.com/repos/Nixinak/clipz-releases/releases/latest')
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
   .then((rel) => {
     const exe = rel.assets.find((a) => /setup\.exe$/i.test(a.name))
     if (!exe) return
     const v = rel.tag_name.replace(/^v/, '')
-    document.querySelectorAll('.dl').forEach((a) => (a.href = exe.browser_download_url))
     document.querySelectorAll('.dl__meta').forEach((m) => (m.textContent = `Free, version ${v}, ${Math.round(exe.size / 1048576)} MB`))
   })
   .catch(() => {})
