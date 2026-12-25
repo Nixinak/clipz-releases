@@ -32,17 +32,17 @@ Coming soon: X and Twitch.
 
 *Dark*, *Light* and *Ultraviolet*. Pick one in Settings → Appearance, and Clipz opens straight in it.
 
+## New in 0.12
+
+- **A new website** that looks and works like the app: clips from people you follow, your clips, profiles and settings, on a computer and a phone.
+- **Pick the app's icon,** or let it go with the theme.
+- **Change settings right in the search.**
+- **Adding many videos is much faster,** and you can stop it.
+
 ## New in 0.11
 
 - **Profiles** in Clipz and on the web: clips, who someone follows and who follows them. Find anyone by name.
 - **You choose who sees yours:** everyone, your servers or only you, and each part of it on its own.
-
-## New in 0.10
-
-- **Clipz in your own Discord server.** Add it when you log in, or later in Settings → Discord. Pick the server and channel when you share.
-- **Likes and comments** on shared links.
-- **Open in Clipz:** a clip's page can open right in the app.
-- **Log in first:** Clipz starts with a Discord login. Your clips stay on your PC until you share them.
 
 Everything else is in the [release notes](https://github.com/Nixinak/clipz-releases/releases).
 
